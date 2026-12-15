@@ -1,0 +1,147 @@
+import type { Candidate, Goal, GoalKey, Profile } from './types';
+
+export const goalLabels: Record<GoalKey, string> = {
+  english: 'English confidence',
+  friendship: 'Meaningful friendships',
+  culture: 'Acadian & Canadian culture',
+  diversity: 'Cultural diversity',
+  exploration: 'Local exploration',
+  development: 'Personal growth',
+  academic: 'Learning & curiosity',
+};
+
+export const defaultGoals: Goal[] = [
+  { key: 'english', label: goalLabels.english, priority: 5 },
+  { key: 'friendship', label: goalLabels.friendship, priority: 5 },
+  { key: 'culture', label: goalLabels.culture, priority: 5 },
+  { key: 'diversity', label: goalLabels.diversity, priority: 4 },
+  { key: 'exploration', label: goalLabels.exploration, priority: 4 },
+  { key: 'development', label: goalLabels.development, priority: 3 },
+  { key: 'academic', label: goalLabels.academic, priority: 3 },
+];
+
+export const defaultProfile: Profile = {
+  name: 'Your name',
+  countryOfOrigin: 'Japan',
+  currentCountry: 'Canada',
+  homeLocation: 'Saint-Léonard, New Brunswick',
+  schoolLocation: 'Edmundston, New Brunswick',
+  exchangeMonths: 10,
+  weeklyBudget: 30,
+  interests: ['Basketball', 'Music', 'Hiking & outdoors', 'Nature', 'Programming', 'Robotics', 'AI & economics', 'Cooking', 'Canadian culture'],
+  goals: defaultGoals,
+  activityIntensity: 'balanced',
+  timezone: 'America/Moncton',
+};
+
+export const candidates: Candidate[] = [
+  {
+    id: 'recipe-night', title: 'Make a regional recipe together',
+    description: 'Ask your host family to choose something they grew up eating. Cook side by side, learn the story behind it, and write down a few new expressions.',
+    durationMinutes: 90, location: 'At home', estimatedCost: 0, costNote: 'Use ingredients already at home; ask before buying anything.',
+    travelMode: 'at_home', goals: ['culture', 'english', 'friendship'], interests: ['Cooking', 'Canadian culture'],
+    preparation: 'Ask what dish would be fun to make together.', backup: 'Swap family food stories over tea or a snack.',
+    why: 'Shared everyday routines create room for natural conversation and cultural exchange.', verification: 'general', varietyGroup: 'home-culture', exchangeValue: 4,
+  },
+  {
+    id: 'music-share', title: 'Trade a song and its story',
+    description: 'Share one song from Japan with your host family and ask someone to share one that matters to them. Talk about the lyrics, memories, and mood.',
+    durationMinutes: 45, location: 'At home', estimatedCost: 0, costNote: 'Free',
+    travelMode: 'at_home', goals: ['english', 'friendship', 'diversity'], interests: ['Music'],
+    preparation: 'Choose a song and a short story about why you like it.', backup: 'Make a shared playlist and exchange voice notes.',
+    why: 'Music gives a low-pressure starting point for real conversation and cultural curiosity.', verification: 'general', varietyGroup: 'creative-social', exchangeValue: 4,
+  },
+  {
+    id: 'classmate-place', title: 'Ask someone for a local favorite',
+    description: 'Ask a classmate what place, snack, or tradition they would show a visiting friend. Follow up with one question and save the idea for a future outing.',
+    durationMinutes: 20, location: 'School area, Edmundston', estimatedCost: 0, costNote: 'Free',
+    travelMode: 'at_school', goals: ['english', 'friendship', 'culture'], interests: ['Canadian culture', 'Nature', 'Cooking'],
+    preparation: 'Try: “What is something around here you think I should experience?”', backup: 'Ask a teacher or host family member the same question.',
+    why: 'A specific, open question can lead to a genuine conversation without making socializing feel forced.', verification: 'general', varietyGroup: 'conversation', exchangeValue: 4,
+  },
+  {
+    id: 'basketball', title: 'Invite someone for a casual basketball session',
+    description: 'Ask a classmate if they would like to shoot hoops sometime. Keep it informal and agree on a court together before you go.',
+    durationMinutes: 60, location: 'Agree on a school or community court first', estimatedCost: 0, costNote: 'Court availability and any access rules need checking.',
+    travelMode: 'at_school', goals: ['friendship', 'english', 'development'], interests: ['Basketball'],
+    preparation: 'Check with the school about court access and invite one person.', backup: 'Watch a game together or compare favorite teams over lunch.',
+    why: 'A shared activity gives conversation a natural focus and builds on an interest you already enjoy.', verification: 'general', varietyGroup: 'sport',
+  },
+  {
+    id: 'english-mini', title: 'Try a small English stretch',
+    description: 'Choose one school-day moment to start a conversation in English: ask a follow-up question, tell a short story, or explain something you enjoy.',
+    durationMinutes: 15, location: 'At school', estimatedCost: 0, costNote: 'Free',
+    travelMode: 'at_school', goals: ['english', 'development'], interests: [],
+    preparation: 'Pick one prompt that feels just outside your comfort zone.', backup: 'Write a short reflection about a conversation you already had.',
+    why: 'A small, repeatable challenge builds confidence without turning every interaction into a test.', verification: 'general', varietyGroup: 'english-practice',
+  },
+  {
+    id: 'walk-photo', title: 'Take a winter details walk',
+    description: 'Choose a safe, familiar route with an adult’s guidance. Photograph or sketch five details you would describe differently to a friend in Japan.',
+    durationMinutes: 45, location: 'A familiar route near home or school', estimatedCost: 0, costNote: 'Free; check weather, daylight, route safety, and clothing first.',
+    travelMode: 'walking', goals: ['exploration', 'development', 'english'], interests: ['Hiking & outdoors', 'Nature'],
+    preparation: 'Check local conditions and daylight; tell your host family your route.', backup: 'Use a window view or local map and make a five-detail observation list indoors.',
+    why: 'Noticing everyday surroundings helps a new place feel familiar and gives you details to share later.', verification: 'general', varietyGroup: 'outdoors',
+  },
+  {
+    id: 'independent-cook', title: 'Cook a comfort food from Japan',
+    description: 'Choose a simple recipe you know and invite someone to help. Explain the ingredients and learn what they would change for local tastes.',
+    durationMinutes: 90, location: 'At home', estimatedCost: null, costNote: 'Depends on ingredients; agree on a budget first.',
+    travelMode: 'at_home', goals: ['culture', 'friendship', 'development'], interests: ['Cooking'],
+    preparation: 'Check ingredients and kitchen plans with your host family.', backup: 'Share the recipe and explain the memory attached to it.',
+    why: 'Sharing something familiar from home creates a two-way cultural exchange.', verification: 'general', varietyGroup: 'home-culture', exchangeValue: 5,
+  },
+  {
+    id: 'local-words', title: 'Collect five local expressions',
+    description: 'Ask a classmate about a French or regional expression they use. Write down the meaning and when it feels natural to say.',
+    durationMinutes: 25, location: 'At school', estimatedCost: 0, costNote: 'Free',
+    travelMode: 'at_school', goals: ['english', 'culture', 'diversity'], interests: ['Canadian culture'],
+    preparation: 'Bring a notes app or small notebook.', backup: 'Ask a family member to teach you one phrase over dinner.',
+    why: 'Language details reveal local identity and can make everyday conversations feel more connected.', verification: 'general', varietyGroup: 'language-culture', exchangeValue: 4,
+  },
+  {
+    id: 'coding-share', title: 'Show someone a small tech project',
+    description: 'Bring a small program, robot idea, or technology question to share with a curious classmate. Ask what they like building or learning.',
+    durationMinutes: 45, location: 'At school', estimatedCost: 0, costNote: 'Free',
+    travelMode: 'at_school', goals: ['friendship', 'academic', 'english'], interests: ['Programming', 'Robotics', 'AI & economics'],
+    preparation: 'Choose one small project or question to explain in plain English.', backup: 'Watch a short technology talk and explain your reaction to someone.',
+    why: 'Sharing a real interest can open a friendship through a common project rather than forced small talk.', verification: 'general', varietyGroup: 'technology',
+  },
+  {
+    id: 'petit-sault', title: 'Explore Petit-Sault Park',
+    description: 'Choose one part of the park to explore and notice how the river, paths, and city meet. Confirm current access and conditions before leaving.',
+    durationMinutes: 90, location: 'Petit-Sault Park, Edmundston', estimatedCost: null, costNote: 'Park access is listed by the city; activity costs and current access vary.',
+    travelMode: 'ride', goals: ['exploration', 'culture', 'development'], interests: ['Hiking & outdoors', 'Nature'],
+    preparation: 'Check current conditions and arrange a confirmed ride before scheduling.', backup: 'Explore an accessible nearby nature spot with your host family or plan a route from the city park map.',
+    why: 'The city park brings local river landscape, public space, and regional history together.', verification: 'official_source', sourceUrl: 'https://edmundston.ca/en/services/public-works/petit-sault-park', sourceName: 'City of Edmundston', varietyGroup: 'outdoors-local', exchangeValue: 4,
+  },
+  {
+    id: 'prospecteur', title: 'Walk or snowshoe Le Prospecteur trails',
+    description: 'Explore part of the Le Prospecteur trail network. Choose a short route, check trail and weather conditions, and go with a trusted adult or group.',
+    durationMinutes: 120, location: 'Le Prospecteur trails, Edmundston', estimatedCost: null, costNote: 'Check current trail access and any costs before going.',
+    travelMode: 'ride', goals: ['exploration', 'development'], interests: ['Hiking & outdoors', 'Nature'],
+    preparation: 'Confirm a ride and trail conditions; prepare winter layers, water, and a return plan.', backup: 'Do a short familiar walk near home with permission, or plan a future trail visit.',
+    why: 'The local trail network is a distinctive way to experience the Madawaska landscape across seasons.',
+    verification: 'official_source', sourceUrl: 'https://tourismnewbrunswick.ca/listing/le-prospecteur-hiking-trails-edmundston', sourceName: 'Tourism New Brunswick', varietyGroup: 'outdoors-local', exchangeValue: 4,
+  },
+  {
+    id: 'city-history', title: 'Trace one story of Edmundston',
+    description: 'Choose one local heritage site from the city’s official heritage guide. Read its history first, then visit only after checking current access and transport.',
+    durationMinutes: 90, location: 'Edmundston heritage sites', estimatedCost: null, costNote: 'Check admission and opening details with the venue.',
+    travelMode: 'ride', goals: ['culture', 'exploration', 'academic'], interests: ['Canadian culture', 'AI & economics'],
+    preparation: 'Choose a site from the city guide and confirm opening details and a ride.', backup: 'Read the City of Edmundston heritage page and share one surprising detail at home.',
+    why: 'Learning a place’s history adds context to the people, language, and landscape around you.',
+    verification: 'official_source', sourceUrl: 'https://edmundston.ca/en/our-city/heritage-culture', sourceName: 'City of Edmundston', varietyGroup: 'heritage', exchangeValue: 5,
+  },
+  {
+    id: 'library-visit', title: 'Browse the Mgr-W.-J.-Conway Public Library',
+    description: 'Explore a local public library and look for a book, display, or community resource you would not find in the same way at home. Check opening hours first.',
+    durationMinutes: 60, location: 'Mgr-W.-J.-Conway Public Library, Edmundston', estimatedCost: 0, costNote: 'Browsing is free; confirm services and hours with the library.',
+    travelMode: 'ride', goals: ['english', 'culture', 'exploration'], interests: ['Programming', 'AI & economics', 'Canadian culture'],
+    preparation: 'Check the library website for opening times and ask about a ride.', backup: 'Browse the library website and save a book or local resource to explore later.',
+    why: 'Libraries offer a low-pressure way to see what a community reads, shares, and makes available.',
+    verification: 'official_source', sourceUrl: 'https://edmundston.ca/en/services/arts-and-culture/cultural-facilities', sourceName: 'City of Edmundston', varietyGroup: 'community-space',
+  },
+];
+
+export const placeSuggestions = candidates.filter((candidate) => candidate.verification === 'official_source');
