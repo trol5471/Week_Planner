@@ -16,6 +16,12 @@ npm run dev
 
 Open the Vite URL printed in the terminal. This mode stores the profile, plans, and journal in that browser. The application can be used without configuring a server, AI provider, or Google account.
 
+## GitHub Pages
+
+The public Pages build uses browser-only storage. GitHub Pages does not run the optional Node server, so server login, server-side AI ranking, and OAuth sync are not available on that hosted site. Calendar links and `.ics` downloads continue to work.
+
+The repository's GitHub Actions workflow builds the app for `/Week_Planner/` and deploys it when changes reach `main`. After the first workflow succeeds, the site is available at `https://trol5471.github.io/Week_Planner/`. Vite needs this repository path as its `base` for project Pages deployments; see [Vite's GitHub Pages guide](https://vite.dev/guide/static-deploy#github-pages).
+
 ## Run with the optional server
 
 Copy `.env.example` to `.env`, then set a private password and a random session secret of at least 32 characters. Keep `.env` private; it contains credentials.
